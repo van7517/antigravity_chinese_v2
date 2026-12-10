@@ -242,6 +242,12 @@
          (m, a) => '为你的' + a + '环境配置全局网络密钥和环境变量。'],
         [/^Configure global network secrets for your (.+) environments[.]$/,
          (m, a) => '为你的' + a + '环境配置全局网络密钥。'],
+        [/^([0-9]+) files? changed$/, (m, a) => a + ' 个文件已更改'],
+        [/^Thought for ([0-9]+)s$/, (m, a) => '已思考 ' + a + ' 秒'],
+        [/^([0-9]+)([smhd]) ago$/, (m, a, b) => a + ({s: ' 秒', m: ' 分钟', h: ' 小时', d: ' 天'}[b] || b) + '前'],
+        [/^(Send Message|Queue Message) (Enter|Ctrl[+]Enter|\u23ce|\u2318\u23ce)$/,
+         (m, a, b) => (a === 'Send Message' ? '发送消息 ' : '排队消息 ') + b],
+        [/^Allow (.+)[?]$/, (m, a) => '是否允许 ' + a + '？'],
     ];
     function applyRegexRules(text) {
         for (const [re, fn] of REGEX_RULES) {

@@ -737,5 +737,16 @@
   "Automatically migrate legacy workflows to modern skills across global and workspace configurations. Scans for existing workflows, creates target SKILL.md files, and safely archives old workflow files.": "自动将全局和工作区配置中的旧版工作流迁移为新版技能。扫描现有工作流，创建目标 SKILL.md 文件，并安全归档旧的工作流文件。",
   "How to manage and create plugins — namespaced bundles of skills, agents, rules, MCP servers and hooks that install, enable and disable as a single unit. Use this skill when the user wants to enable, disable, install or uninstall a plugin, when they want to create a new plugin, or when a new customization should be packaged into a plugin rather than left loose. Also triggered by the /plugin slash command. Don't use for the underlying customization system itself — discovery roots, loading priority, or authoring a standalone skill, agent, rule, hook or MCP server outside a plugin; see the customizations guide skill for those.": "如何管理和创建插件——即由技能、智能体、规则、MCP 服务器和钩子组成的带命名空间集合，可作为整体安装、启用和停用。当用户希望启用、停用、安装或卸载插件、创建新插件，或将新自定义配置打包为插件而非散落存放时使用，也可通过 /plugin 斜杠命令触发。不适用于底层自定义系统本身（发现目录、加载优先级或在插件外编写独立技能、智能体、规则、钩子或 MCP 服务器，请改用自定义指南技能）。",
   "How to write and run a dynamic workflow script with the `run_workflow` tool: a Python script that orchestrates many agents with `agent`, `parallel`, `pipeline`, and `phase`. Use when a task splits into many independent or staged pieces of agent work (fan out over files, modules, bugs, or review angles, then aggregate), or when the user asks for a workflow. Don't use for a single delegated task (use a subagent) or for legacy workflow files (see migrate-workflows).": "如何使用 `run_workflow` 工具编写并运行动态工作流脚本：通过 `agent`、`parallel`、`pipeline` 和 `phase` 编排多个智能体的 Python 脚本。当任务可拆分为多个独立或分阶段的智能体工作（按文件、模块、缺陷或评审视角扇出处理后汇总），或用户要求使用工作流时使用；不适用于单个委派任务（请用子智能体）或旧版工作流文件（见 migrate-workflows）。",
-  "(Preview & Quota Heavy) Run a swarm: several agents working in parallel on one task, each in its own conversation, collaborating through a shared message board. Use when the work splits into pieces that can be done at the same time, or when a second pair of eyes should check the first pair's work.": "（预览版 · 消耗较高配额）运行智能体集群：多个智能体在各自对话中并行处理同一任务，并通过共享消息板协作。当工作可拆分为可同时推进的部分，或需要另一组视角复核首批成果时使用。"
+  "(Preview & Quota Heavy) Run a swarm: several agents working in parallel on one task, each in its own conversation, collaborating through a shared message board. Use when the work splits into pieces that can be done at the same time, or when a second pair of eyes should check the first pair's work.": "（预览版 · 消耗较高配额）运行智能体集群：多个智能体在各自对话中并行处理同一任务，并通过共享消息板协作。当工作可拆分为可同时推进的部分，或需要另一组视角复核首批成果时使用。",
+  "(tell the agent what to do instead)": "（告诉智能体改做什么）",
+  "Yes, and always allow '": "是，并始终允许 '",
+  "' in this conversation": "'（仅限本对话）",
+  "Yes, save rule for '": "是，保存规则以允许 '",
+  "' globally": "'（全局）",
+  " in this conversation": "（仅限本对话）",
+  "Yes, allow downloads from ": "是，允许从以下来源下载：",
+  "Yes, always allow downloads from ": "是，始终允许从以下来源下载：",
+  "just now": "刚刚",
+  "Applies to /btw and messages sent after this turn": "适用于 /btw 及本轮之后发送的消息",
+  "Applies to messages sent after this turn": "适用于本轮之后发送的消息"
 }

@@ -182,14 +182,23 @@ def build_policy_js():
             const anchorTag = tagOf(anchor);
             const anchorTestId = read(anchor, 'data-testid') || '';
             const anchorClass = read(anchor, 'class') || '';
+            const anchorAria = read(anchor, 'aria-label') || '';
             const parentElements = !elements && read(anchor, 'role') === 'img' && parent ? chain(parent) : null;
             const safeChain = elements || parentElements;
+            const allowedButton = anchorTestId === 'customize-sidebar-button'
+                || anchorTestId === 'model-selector-trigger'
+                || anchorTestId === 'fastpick-submit-button'
+                || hasTokens(anchor, 'BUTTON', ['agy-send-button'])
+                || (read(anchor, 'role') || '').toLowerCase() === 'menuitem'
+                || anchorAria.startsWith('Agent permissions preset selector, current:')
+                || anchorAria.startsWith('智能体权限预设选择器，当前：');
             const anchorSafe = !!safeChain
                 && !safeChain.some(element => softTags.has(tagOf(element)))
                 && !softTags.has(anchorTag)
-                && (anchorTag !== 'BUTTON' || anchorTestId === 'customize-sidebar-button');
+                && (anchorTag !== 'BUTTON' || allowedButton);
             if (anchorSafe && (
                 infoTipIds.has(tipId)
+                || allowedButton
                 || anchorTestId === 'permissions-override-info-icon'
                 || anchorTestId === 'model-selector-effort-info'
                 || anchorTestId === 'customize-sidebar-button'
@@ -243,7 +252,20 @@ def build_policy_js():
                     || raw === 'Work in Google3. Create conversations in new and existing workspaces.'
                     || raw === 'Cannot parse folder URI.'
                     || raw === 'Customize Sidebar'
-                    || raw === 'For speed and efficiency in execution tasks';
+                    || raw === 'For speed and efficiency in execution tasks'
+                    || raw === 'Permissions cannot be changed while the agent is running'
+                    || raw === 'Select Model'
+                    || raw === 'Applies to /btw and messages sent after this turn'
+                    || raw === 'Applies to messages sent after this turn'
+                    || raw === 'Stop Recording and Send'
+                    || raw === 'Send Immediately'
+                    || raw === 'Queue Message'
+                    || raw === 'Submit'
+                    || /^(?:Send Message|Queue Message) (?:Enter|Ctrl[+]Enter|\u23ce|\u2318\u23ce)$/.test(raw)
+                    || raw === 'Create a project on this computer or remotely.'
+                    || raw === "Create a project on a machine you reach over SSH. It opens in that host's own window."
+                    || raw === 'Create a new project using normal folders and/or citc workspaces.'
+                    || raw === 'Create a new project from one or more folders.';
             }
             return scope === 'queued-shortcuts'
                 && /^(?:Enter|Alt[+]Enter|Ctrl[+]Enter|\u23ce|\u2325\u23ce|\u2318\u23ce) (?:Sends immediately|Queues after the turn|On empty prompt, sends next in queue)$/.test(raw);
