@@ -717,5 +717,14 @@
   "For speed and efficiency in execution tasks": "适用于追求速度与效率的执行任务",
   "Build me a web app": "帮我构建一个 Web 应用",
   "Add a Gemini feature to my app": "为我的应用添加 Gemini 功能",
-  "Bring over my setup from other Agentic Developer Tools": "从其他智能体开发工具迁移我的配置"
+  "Bring over my setup from other Agentic Developer Tools": "从其他智能体开发工具迁移我的配置",
+  "Run until the specified goal is completely finished.": "持续运行直到指定目标完全完成。",
+  "Compact the conversation now (summarize history to free up the context window).": "立即压缩对话（总结历史记录以释放上下文窗口）。",
+  "Run an instruction on a recurring schedule or as a one-time timer.": "按周期计划或一次性定时器运行指令。",
+  "Invoke a browser agent for web tasks.": "调用浏览器智能体执行网页任务。",
+  "Plan carefully before executing a task.": "执行任务前先仔细规划。",
+  "Interview me to align on a plan.": "通过问答访谈对齐方案细节。",
+  "Invoke a team of agents to autonomously tackle large projects.": "调用智能体团队自主协作处理大型项目。",
+  "Reflect on recent successes or corrections to capture reusable skills or rules.": "复盘近期的成功经验或纠正内容，沉淀为可复用的技能或规则。",
+  "Experimental. Deep reasoning agent for complex coding and research projects that need planning and rigorous verification.": "实验性。深度推理智能体，适用于需要规划与严格验证的复杂编码和研究项目。"
 }
